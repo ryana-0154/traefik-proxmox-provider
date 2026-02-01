@@ -1,5 +1,34 @@
 # Changelog
 
+## [v0.8.1] - 2026-02-01
+
+### Fixed
+
+- Re-release to fix Traefik plugin integrity check failure introduced in v0.8.0
+  - The v0.8.0 release was failing Traefik's plugin archive integrity validation
+  - Users should update to v0.8.1 to resolve "plugin integrity check failed" errors
+
+## [v0.8.0] - 2026-01-27
+
+### Fixed
+
+- **Container name deserialization**: Added missing `json:"name"` struct tag on the `Container` type, which caused LXC container names to always be empty strings. This affected service naming, default router rules, and hostname fallback URLs.
+- **Space-separated traefik labels**: OCI containers in Proxmox VE 9.1 return the description field with labels separated by spaces instead of newlines. The label parser now handles newline-separated, space-separated, and mixed formats.
+
+### Changed
+
+- **Updated API token permissions for Proxmox VE 9.x**: The `VM.Monitor` privilege was removed in PVE 9.0. Updated the README with the correct `VM.GuestAgent.Audit` privilege required for reading VM network interfaces.
+
+### Removed
+
+- Unused `Node` and `ContainerNetworkInterface` struct definitions.
+
+## [v0.7.6] - 2025-07-08
+
+### Fixed
+
+- Dependency updates
+
 ## [v0.7.0] - 2024-03-28
 
 ### Added
